@@ -1,0 +1,29 @@
+[package]
+name = "alc4080-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Windows library and CLI for inspecting and controlling Realtek ALC4080 USB audio (0B05:1A52)."
+
+[lib]
+name = "alc4080_core"
+path = "src/lib.rs"
+
+[[bin]]
+name = "alc4080-ctl"
+path = "src/main.rs"
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+winreg.workspace = true
+windows = { version = "0.62", features = [
+    "Win32_Foundation",
+    "Win32_Media_Audio",
+    "Win32_Media_Audio_Endpoints",
+    "Win32_System_Com",
+    "Win32_System_Com_StructuredStorage",
+    "Win32_System_Variant",
+] }

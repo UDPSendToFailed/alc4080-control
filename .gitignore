@@ -1,0 +1,9 @@
+node_modules
+dist
+target
+apps/alc4080-ui/dist
+apps/alc4080-ui/src-tauri/target
+apps/alc4080-ui/src-tauri/gen
+*.log
+.DS_Store
+Thumbs.db
